@@ -32,8 +32,10 @@ jobs:
         with:
           node-version-file: '.nvmrc'
 
-      - name: Verify configured API version
-        run: node scripts/check-vscode-types-version.mjs
+      - name: Verify type definition versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run check:type-versions
 
       - name: Test notification behavior
         run: node --test scripts/monitor-vscode-compatibility.test.mjs

@@ -46,12 +46,12 @@ repos:
         files: \.ts$
         pass_filenames: false
 
-  # VS Code APIバージョン整合性チェック
+  # 最小対応VS Codeと型定義の整合性チェック
   - repo: local
     hooks:
-      - id: vscode-types-version-check
-        name: engines.vscode と @types/vscode の整合性チェック
-        entry: npm run check:vscode-types-version
+      - id: type-versions-check
+        name: engines.vscode と @types/vscode・@types/node の整合性チェック
+        entry: npm run check:type-versions
         language: system
-        files: ^package\.json$
+        files: ^package(-lock)?\.json$
         pass_filenames: false

@@ -114,14 +114,14 @@
 		"publish:pre-release": "node scripts/publish-pre-release.mjs",
 		"check-types": "tsc --noEmit",
 		"lint": "eslint src",
-		"check:vscode-types-version": "node ./scripts/check-vscode-types-version.mjs",
+		"check:type-versions": "node ./scripts/check-type-versions.mjs",
 		"semantic-release": "node tools/release/node_modules/semantic-release/bin/semantic-release.js",
 		"release:dry-run": "node tools/release/node_modules/semantic-release/bin/semantic-release.js --dry-run",
 		"publish:all": "vsce publish --target darwin-arm64 win32-x64 linux-x64 linux-arm64"
 	},
 	"devDependencies": {
 		"@types/mocha": "^10.0.10",
-		"@types/node": "^24.13.4",
+		"@types/node": "~22.20.7",
 		"@types/vscode": "1.107.0",
 		"@typescript-eslint/parser": "^8.72.0",
 		"@vscode/test-electron": "^3.1.0",
